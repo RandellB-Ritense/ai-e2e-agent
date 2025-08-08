@@ -1,0 +1,57 @@
+# .gitignore
+.env
+
+# Dependency directories
+node_modules/
+
+# Build output
+dist/
+build/
+.out/
+.next/              # for Next.js
+.nuxt/              # for Nuxt.js
+.storybook/         # Storybook output
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Runtime files
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment
+.env.*              # e.g. .env.local, .env.production
+!.env.example       # keep a template
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Testing
+coverage/
+.nyc_output/
+
+# Misc
+*.tgz                # packaged npm modules
+package-lock.json    # optional: omit if using exact lockfiles per team policy
+npm-shrinkwrap.json
+
+# TypeScript
+*.tsbuildinfo
+
+# Optional: Next.js or Vite preview output
+.vercel/
+.netlify/
+output/

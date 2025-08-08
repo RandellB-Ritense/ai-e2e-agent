@@ -1,0 +1,6 @@
+Go to https://google.com
+Click Accept all
+Click The search field
+Type "Ritense" into Search field
+Click Google Search
+Verify results

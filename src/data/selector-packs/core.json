@@ -1,0 +1,192 @@
+{
+    "version": 1,
+    "intents": [
+    {
+        "id": "nav.home",
+        "synonyms": ["home", "homepage", "startpagina", "inicio", "accueil"],
+        "templates": [
+            { "prio": 100, "desc": "link/button named Home", "selector": "role=link[name=/^home$|startpagina|inicio|accueil/i]" },
+            { "prio": 90,  "desc": "aria-label=Home",        "selector": "css=[aria-label*=\"home\" i]" }
+        ]
+    },
+    {
+        "id": "nav.menu",
+        "synonyms": ["menu", "hamburger", "navigation", "navigatie"],
+        "templates": [
+            { "prio": 100, "desc": "button with menu role/name", "selector": "role=button[name=/menu|navigation|navigatie/i]" },
+            { "prio": 90,  "desc": "aria-label menu",            "selector": "css=[aria-label*=\"menu\" i]" }
+        ]
+    },
+
+    {
+        "id": "search.input",
+        "synonyms": ["search", "search bar", "search field", "zoek", "zoekbalk", "recherche", "buscar", "find"],
+        "templates": [
+            { "prio": 100, "desc": "role=combobox labeled search", "selector": "role=combobox[name=/search|zoek|recherche|buscar|find/i]" },
+            { "prio": 95,  "desc": "role=textbox labeled search",  "selector": "role=textbox[name=/search|zoek|recherche|buscar|find/i]" },
+            { "prio": 90,  "desc": "q param inputs",               "selector": "css=input[name=\"q\"], textarea[name=\"q\"]" },
+            { "prio": 85,  "desc": "type=search",                   "selector": "css=input[type=\"search\"]" },
+            { "prio": 80,  "desc": "aria-label contains search",    "selector": "css=[aria-label*=\"search\" i]" },
+            { "prio": 75,  "desc": "placeholder contains search",   "selector": "css=input[placeholder*=\"search\" i]" }
+        ]
+    },
+    {
+        "id": "search.submit",
+        "synonyms": ["search", "zoek", "buscar", "chercher", "find"],
+        "templates": [
+            { "prio": 100, "desc": "button named Search", "selector": "role=button[name=/^search$|zoek|buscar|chercher|find/i]" },
+            { "prio": 90,  "desc": "button text Search",  "selector": "css=button:has-text(/search|zoek|buscar|chercher|find/i)" },
+            { "prio": 80,  "desc": "aria-label search",   "selector": "css=[aria-label*=\"search\" i][role=\"button\"], [aria-label*=\"search\" i] button" }
+        ]
+    },
+
+    {
+        "id": "auth.email",
+        "synonyms": ["email", "e-mail", "username", "user name", "gebruikersnaam"],
+        "templates": [
+            { "prio": 100, "desc": "getByLabel Email/Username", "selector": "label=/email|e-mail|username|user name|gebruikersnaam/i" },
+            { "prio": 95,  "desc": "placeholder Email/Username", "selector": "placeholder=/email|e-mail|username|user name|gebruikersnaam/i" },
+            { "prio": 90,  "desc": "type=email",                 "selector": "css=input[type=\"email\"]" },
+            { "prio": 80,  "desc": "name=email/username",        "selector": "css=input[name=\"email\" i], input[name=\"username\" i]" }
+        ]
+    },
+    {
+        "id": "auth.password",
+        "synonyms": ["password", "wachtwoord", "pwd", "passcode"],
+        "templates": [
+            { "prio": 100, "desc": "getByLabel Password", "selector": "label=/password|wachtwoord|passcode|pwd/i" },
+            { "prio": 95,  "desc": "type=password",        "selector": "css=input[type=\"password\"]" },
+            { "prio": 90,  "desc": "name=password",        "selector": "css=input[name=\"password\" i]" }
+        ]
+    },
+    {
+        "id": "auth.submit",
+        "synonyms": ["sign in", "log in", "aanmelden", "inloggen", "continue", "submit"],
+        "templates": [
+            { "prio": 100, "desc": "button named Sign in", "selector": "role=button[name=/sign in|log in|aanmelden|inloggen|continue|submit/i]" },
+            { "prio": 90,  "desc": "button text Sign in",  "selector": "css=button:has-text(/sign in|log in|aanmelden|inloggen|continue|submit/i)" }
+        ]
+    },
+    {
+        "id": "auth.logout",
+        "synonyms": ["log out", "sign out", "afmelden", "uitloggen"],
+        "templates": [
+            { "prio": 100, "desc": "button/link named Log out", "selector": "role=button[name=/log out|sign out|afmelden|uitloggen/i]" },
+            { "prio": 90,  "desc": "link text Log out",         "selector": "css=a:has-text(/log out|sign out|afmelden|uitloggen/i)" }
+        ]
+    },
+
+    {
+        "id": "cookie.accept",
+        "synonyms": ["accept cookies", "accept all", "akkoord", "agree", "allow all"],
+        "templates": [
+            { "prio": 100, "desc": "button named Accept", "selector": "role=button[name=/accept( all)?|akkoord|agree|allow all/i]" },
+            { "prio": 90,  "desc": "button text Accept",  "selector": "css=button:has-text(/accept( all)?|akkoord|agree|allow all/i)" },
+            { "prio": 80,  "desc": "data/aria accept",    "selector": "css=[data-testid*=\"accept\" i], [aria-label*=\"accept\" i]" }
+        ]
+    },
+    {
+        "id": "cookie.reject",
+        "synonyms": ["reject cookies", "reject all", "decline", "weigeren", "weiger"],
+        "templates": [
+            { "prio": 100, "desc": "button named Reject", "selector": "role=button[name=/reject( all)?|decline|weiger(en)?/i]" },
+            { "prio": 90,  "desc": "button text Reject",  "selector": "css=button:has-text(/reject( all)?|decline|weiger(en)?/i)" }
+        ]
+    },
+
+    {
+        "id": "dialog.close",
+        "synonyms": ["close", "dismiss", "sluit", "x", "cross", "schließen"],
+        "templates": [
+            { "prio": 100, "desc": "button named Close",    "selector": "role=button[name=/close|dismiss|sluit|schlie/i]" },
+            { "prio": 90,  "desc": "aria-label close",      "selector": "css=[aria-label*=\"close\" i], [aria-label*=\"dismiss\" i]" },
+            { "prio": 80,  "desc": "typical × buttons",     "selector": "css=button:has-text(/^\\s*[✖×x]\\s*$/), [role=\"dialog\"] button:has-text(/close|dismiss/i)" }
+        ]
+    },
+    {
+        "id": "dialog.confirm",
+        "synonyms": ["confirm", "ok", "proceed", "bevestigen"],
+        "templates": [
+            { "prio": 100, "desc": "button named Confirm", "selector": "role=button[name=/confirm|ok|proceed|bevestig(en)?/i]" },
+            { "prio": 90,  "desc": "button text Confirm",  "selector": "css=button:has-text(/confirm|ok|proceed|bevestig(en)?/i)" }
+        ]
+    },
+    {
+        "id": "dialog.cancel",
+        "synonyms": ["cancel", "abort", "annuleren", "annuleer"],
+        "templates": [
+            { "prio": 100, "desc": "button named Cancel", "selector": "role=button[name=/cancel|abort|annuleer(en)?/i]" },
+            { "prio": 90,  "desc": "button text Cancel",  "selector": "css=button:has-text(/cancel|abort|annuleer(en)?/i)" }
+        ]
+    },
+
+    {
+        "id": "form.submit",
+        "synonyms": ["submit", "save", "opslaan", "continue", "volgende", "next", "apply"],
+        "templates": [
+            { "prio": 100, "desc": "role button named submit/save/etc", "selector": "role=button[name=/submit|save|opslaan|continue|volgende|next|apply/i]" },
+            { "prio": 90,  "desc": "button text submit/save/etc",      "selector": "css=button:has-text(/submit|save|opslaan|continue|volgende|next|apply/i)" }
+        ]
+    },
+    {
+        "id": "form.reset",
+        "synonyms": ["reset", "clear", "wis", "annuleren"],
+        "templates": [
+            { "prio": 100, "desc": "button named Reset", "selector": "role=button[name=/reset|clear|wis|annuleer/i]" },
+            { "prio": 90,  "desc": "button text Reset",  "selector": "css=button:has-text(/reset|clear|wis|annuleer/i)" }
+        ]
+    },
+
+    {
+        "id": "pagination.next",
+        "synonyms": ["next", "volgende", "weiter", "suivant"],
+        "templates": [
+            { "prio": 100, "desc": "button/link named Next", "selector": "role=button[name=/next|volgende|weiter|suivant/i]" },
+            { "prio": 90,  "desc": "link text Next",         "selector": "css=a:has-text(/next|volgende|weiter|suivant/i)" },
+            { "prio": 80,  "desc": "aria-label next",        "selector": "css=[aria-label*=\"next\" i]" }
+        ]
+    },
+    {
+        "id": "pagination.prev",
+        "synonyms": ["previous", "prev", "vorige", "zurück", "précédent"],
+        "templates": [
+            { "prio": 100, "desc": "button/link named Previous", "selector": "role=button[name=/previous|prev|vorige|zurück|précédent/i]" },
+            { "prio": 90,  "desc": "link text Previous",         "selector": "css=a:has-text(/previous|prev|vorige|zurück|précédent/i)" },
+            { "prio": 80,  "desc": "aria-label previous",        "selector": "css=[aria-label*=\"previous\" i]" }
+        ]
+    },
+
+    {
+        "id": "cta.download",
+        "synonyms": ["download", "save file", "opslaan als"],
+        "templates": [
+            { "prio": 100, "desc": "button/link named Download", "selector": "role=button[name=/download|opslaan als/i]" },
+            { "prio": 90,  "desc": "link text Download",         "selector": "css=a:has-text(/download|opslaan als/i)" }
+        ]
+    },
+    {
+        "id": "cta.upload",
+        "synonyms": ["upload", "bestand kiezen", "choose file", "select file"],
+        "templates": [
+            { "prio": 100, "desc": "button named Upload",     "selector": "role=button[name=/upload|bestand kiezen|choose file|select file/i]" },
+            { "prio": 90,  "desc": "input[type=file]",        "selector": "css=input[type=\"file\"]" }
+        ]
+    },
+    {
+        "id": "link.privacy",
+        "synonyms": ["privacy", "privacybeleid", "confidentialité", "privacidad"],
+        "templates": [
+            { "prio": 100, "desc": "link named Privacy",    "selector": "role=link[name=/privacy|privacybeleid|confidentialité|privacidad/i]" },
+            { "prio": 90,  "desc": "link text Privacy",     "selector": "css=a:has-text(/privacy|privacybeleid|confidentialité|privacidad/i)" }
+        ]
+    },
+    {
+        "id": "link.terms",
+        "synonyms": ["terms", "conditions", "algemene voorwaarden", "voorwaarden"],
+        "templates": [
+            { "prio": 100, "desc": "link named Terms",      "selector": "role=link[name=/terms|conditions|voorwaarden/i]" },
+            { "prio": 90,  "desc": "link text Terms",       "selector": "css=a:has-text(/terms|conditions|voorwaarden/i)" }
+        ]
+    }
+]
+}
